@@ -17,8 +17,8 @@ const userSchema = new Schema({
   password: {
     type: String,
     minlength: 5,
-    required: true
-  }
+    required: true,
+  },
 });
 
 // hash user password

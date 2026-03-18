@@ -1,4 +1,5 @@
 import mongoose, { Schema } from "mongoose";
+import User from "./User.js";
 
 // This is the model you will be modifying
 const noteSchema = new Schema({
@@ -14,9 +15,16 @@ const noteSchema = new Schema({
   createdAt: {
     type: Date,
     default: Date.now,
-  }
+  },
+  user: {
+    type: Schema.Types.ObjectId,
+    ref: "User",
+    required: true,
+  },
 });
 
 const Note = mongoose.model("Note", noteSchema);
 
 export default Note;
+
+
